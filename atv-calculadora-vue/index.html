@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora – Vue.js</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; padding: 2rem; max-width: 360px; margin: 0 auto; }
+    .calc { border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; }
+    .calc h2 { margin-top: 0; }
+    .campo { margin-bottom: 1rem; }
+    .campo label { display: block; margin-bottom: 0.25rem; font-weight: 500; }
+    .campo input { width: 100%; padding: 0.5rem; font-size: 1rem; }
+    .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 1rem 0; }
+    .botoes button { padding: 0.6rem; font-size: 1rem; cursor: pointer; border: 1px solid #ccc; border-radius: 4px; background: #f5f5f5; }
+    .botoes button:hover { background: #e8e8e8; }
+    .resultado { margin-top: 1rem; padding: 0.75rem; background: #f0f8ff; border-radius: 4px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    const { createApp } = Vue;
+
+    const Calculadora = {
+      data() {
+        return {
+          num1: '',
+          num2: '',
+          resultado: null
+        };
+      },
+      methods: {
+        calcular(operacao) {
+          const a = Number(this.num1);
+          const b = Number(this.num2);
+          if (a === '' || isNaN(a) || b === '' || isNaN(b)) {
+            this.resultado = 'Digite dois números válidos';
+            return;
+          }
+          switch (operacao) {
+            case 'somar':      this.resultado = a + b; break;
+            case 'subtrair':  this.resultado = a - b; break;
+            case 'multiplicar': this.resultado = a * b; break;
+            case 'dividir':
+              this.resultado = b === 0 ? 'Não é possível dividir por zero' : a / b;
+              break;
+          }
+        }
+      },
+      template: `
+        <div class="calc">
+          <h2>Calculadora</h2>
+          <div class="campo">
+            <label for="num1">Primeiro número</label>
+            <input id="num1" type="number" v-model="num1" placeholder="Ex: 10" step="any">
+          </div>
+          <div class="campo">
+            <label for="num2">Segundo número</label>
+            <input id="num2" type="number" v-model="num2" placeholder="Ex: 5" step="any">
+          </div>
+          <div class="botoes">
+            <button type="button" @click="calcular('somar')">+ Adição</button>
+            <button type="button" @click="calcular('subtrair')">− Subtração</button>
+            <button type="button" @click="calcular('multiplicar')">× Multiplicação</button>
+            <button type="button" @click="calcular('dividir')">÷ Divisão</button>
+          </div>
+          <div class="resultado">
+            Resultado: {{ resultado !== null ? resultado : '—' }}
+          </div>
+        </div>
+      `
+    };
+
+    createApp({
+      components: { Calculadora },
+      template: '<Calculadora />'
+    }).mount('#app');
+  </script>
+</body>
+</html>
